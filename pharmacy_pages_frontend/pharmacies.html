@@ -1,0 +1,53 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heal_Path - Pharmacies</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- order matters: data first, then helpers, then the script of the page -->
+    <script src="js/data.js" defer></script>
+    <script src="js/pharmacy-helpers.js" defer></script>
+    <script src="js/pharmacies.js" defer></script>
+</head>
+<body>
+    <main class="pharmacies-page">
+
+        <section class="page-intro">
+            <h1>Pharmacies</h1>
+            <p>Find a pharmacy near you</p>
+        </section>
+
+        <section class="filters">
+            <select id="city-filter" aria-label="Filter by city">
+                <option value="all">All cities</option>
+                <!-- the other cities are added by pharmacies.js from the data -->
+            </select>
+
+            <label class="filter-option">
+                <input type="checkbox" id="open-filter">
+                <span>Open now</span>
+            </label>
+
+            <label class="filter-option">
+                <input type="checkbox" id="duty-filter">
+                <span>On duty tonight</span>
+            </label>
+
+            <button type="button" id="apply-filters">Apply filters</button>
+        </section>
+
+        <!-- empty container: the cards are created by pharmacies.js -->
+        <section class="pharmacy-grid" id="pharmacy-list"></section>
+
+        <p id="pharmacy-count" aria-live="polite"></p>
+
+        <!-- shown only when no pharmacy matches the filters -->
+        <p id="no-results" role="status" hidden>
+            No pharmacies match your filters right now.
+        </p>
+
+    </main>
+</body>
+</html>
