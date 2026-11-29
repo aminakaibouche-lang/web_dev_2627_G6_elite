@@ -120,7 +120,7 @@ function createCard(item) {
 
     const link = document.createElement("a");
     link.classList.add("btn", "btn-primary");
-    link.href = "pharmacy-details.html?id=" + item.pharmacy.id;
+    link.href = "../../pharmacy_page/index.html?id=" + item.pharmacy.id;
     link.textContent = "View pharmacy";
 
     card.append(name, status, location, medicineName, availability, link);
@@ -168,6 +168,10 @@ form.addEventListener("submit", function (e) {
 form.addEventListener("reset", function () {
     setTimeout(update, 0);
 });
+
+// Coming from the home page search box: medicines.html?q=paracetamol
+const params = new URLSearchParams(location.search);
+if (params.get("q")) searchInput.value = params.get("q");
 
 // First display when the page loads
 update();

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password | HealthPath</title>
+    <link rel="icon" type="image/jpg" href="icon.jpg">
+    <style>
+        :root {
+    --primary-color: #2589DC;
+    --primary-dark: #1766B8;
+    --primary-light: #65A9F4;
+
+    --secondary-color: #19B59E;
+    --secondary-dark: #07836A;
+    --secondary-light: #72E4CC;
+
+    --text-primary: #102F55;
+    --text-secondary: #587494;
+    --text-white: #FFFFFF;
+    --text-muted: #8299B2;
+
+    --background-color: #E8F3FC;
+    --background-light: #F5F9FD;
+    --background-white: #FFFFFF;
+    --card-background: rgba(255, 255, 255, 0.72);
+
+    --success-color: #07836A;
+    --success-background: #C9F1E9;
+    --warning-color: #A96812;
+    --warning-background: #FFF0D9;
+    --danger-color: #C03945;
+    --danger-background: #FCE4E6;
+    --duty-color: #1766B8;
+    --duty-background: #1766B8;
+
+    --border-color: #C7DFF5;
+    --border-light: rgba(255, 255, 255, 0.95);
+
+    --main-gradient: linear-gradient(110deg, var(--primary-color), var(--secondary-color));
+    --page-gradient:
+        radial-gradient(circle at 5% 10%, var(--primary-light), transparent 30%),
+        radial-gradient(circle at 95% 60%, var(--secondary-light), transparent 28%),
+        var(--background-color);
+
+    --font-primary: Arial, Helvetica, sans-serif;
+
+    --radius-small: 8px;
+    --radius-medium: 15px;
+    --radius-large: 22px;
+    --radius-card: 27px;
+    --radius-pill: 30px;
+
+    --shadow-card: 0 12px 28px rgba(44, 92, 139, 0.12);
+    --shadow-button: 0 7px 15px rgba(34, 125, 174, 0.20);
+    --shadow-hover: 0 16px 32px rgba(44, 92, 139, 0.18);
+
+    --transition-fast: 0.2s ease;
+
+    /* Existing variable names kept for compatibility */
+    --primary: var(--primary-color);
+    --navy: var(--text-primary);
+    --text: var(--text-secondary);
+    --muted: var(--text-muted);
+    --background: var(--background-light);
+    --border: var(--border-color);
+    --soft: var(--success-background);
+    --danger: var(--danger-color);
+    --danger-dark: #A52D38;
+    --danger-soft: var(--danger-background);
+    --warn: var(--warning-color);
+    --warn-soft: var(--warning-background);
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-primary);
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--page-gradient);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--background-white);
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .logo span {
+            color: var(--text-primary);
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--success-background);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-primary);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            background: var(--background-white);
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 137, 220, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: var(--main-gradient);
+            color: var(--text-white);
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-button);
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: var(--secondary-dark);
+            text-decoration: underline;
+        }
+    </style>
+
+    <link rel="stylesheet" href="../../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../../shared/site.js"></script>
+</head>
+
+<body class="page-reset">
+    <div class="container">
+        <div class="logo">Health<span>Path</span></div>
+
+        <div class="icon">🔐</div>
+
+        <h1>Create New Password</h1>
+
+        <p class="description">
+            Choose a strong new password for your account.
+            Make sure you can remember it.
+        </p>
+
+        <form id="resetForm">
+            <label for="password">New Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter new password"
+                minlength="8"
+                required
+            >
+
+            <label for="confirmPassword">Confirm New Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm new password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Reset Password</button>
+        </form>
+
+        <a class="back" href="index.html">← Back to Login</a>
+    </div>
+
+    <script>
+        document.getElementById("resetForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert("Password updated (demo). You can sign in now.");
+            location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

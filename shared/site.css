@@ -1,0 +1,282 @@
+/* =========================================================
+   shared/site.css : header + dark mode for EVERY page.
+   Load it LAST in the <head>, after the CSS of the page,
+   so that it can override the colours of the page in dark mode.
+   The header only uses classes starting with "hp-", so it never
+   clashes with the styles of a page.
+   ========================================================= */
+
+
+/* ---------- 1. Header colours ---------- */
+:root {
+    --hp-bg: #ffffff;
+    --hp-text: #12302d;
+    --hp-muted: #5b7471;
+    --hp-line: #d5e4e2;
+    --hp-brand: #0b7a66;
+    --hp-brand-dark: #085e4e;
+    --hp-accent: #0b7a66;
+    --hp-soft: #dff0ed;
+}
+
+html { color-scheme: light; }
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --hp-bg: #162b28;
+    --hp-text: #e4f1ef;
+    --hp-muted: #93aeaa;
+    --hp-line: #27403c;
+    --hp-accent: #5fd6bf;
+    --hp-soft: #1d3b36;
+}
+
+
+/* ---------- 2. Header ---------- */
+.hp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 64px;
+    margin: 0;
+    padding: 8px max(18px, calc((100% - 1040px) / 2 + 18px));
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--hp-bg);
+    color: var(--hp-text);
+    border: 0;
+    border-bottom: 1px solid var(--hp-line);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.hp-header *,
+.hp-header *::before,
+.hp-header *::after { box-sizing: border-box; }
+
+.hp-header .hp-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    color: var(--hp-accent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hp-header .hp-logo-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--hp-brand);
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.hp-header .hp-nav {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.hp-header .hp-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hp-header .hp-nav li { margin: 0; padding: 0; }
+
+.hp-header .hp-nav a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hp-muted);
+    background: transparent;
+    text-decoration: none;
+}
+
+.hp-header .hp-nav a:hover,
+.hp-header .hp-nav a.is-active {
+    color: var(--hp-accent);
+    background: var(--hp-soft);
+}
+
+.hp-header .hp-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.hp-header .hp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid var(--hp-brand);
+    border-radius: 10px;
+    background: var(--hp-brand);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.hp-header .hp-btn:hover {
+    background: var(--hp-brand-dark);
+    border-color: var(--hp-brand-dark);
+    color: #ffffff;
+}
+
+.hp-header .hp-btn-outline {
+    background: transparent;
+    border-color: var(--hp-accent);
+    color: var(--hp-accent);
+}
+
+.hp-header .hp-btn-outline:hover {
+    background: var(--hp-soft);
+    border-color: var(--hp-accent);
+    color: var(--hp-accent);
+}
+
+.hp-header :focus-visible {
+    outline: 3px solid var(--hp-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+    .hp-header { padding: 8px 14px; }
+    .hp-header .hp-nav { order: 3; flex-basis: 100%; }
+    .hp-header .hp-nav a { padding: 8px 10px; }
+}
+
+
+/* ---------- 3. Small shared pieces ---------- */
+
+/* Dashboards: the section bar sits under the header, it must not stick over it */
+.hp-header ~ .navbar { position: static; }
+
+/* Message above a form (login, registration) */
+.form-message {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #fde0de;
+    color: #b3261e;
+    font-size: 13px;
+    font-weight: 600;
+}
+.form-message.is-ok { background: #d8f3e4; color: #0d7a47; }
+.form-message[hidden] { display: none; }
+
+/* Reset page: its body centres the card, so the header needs a normal block body */
+body.page-reset { display: block; padding: 0; }
+body.page-reset .container { width: calc(100% - 32px); margin: 48px auto; }
+
+
+/* ---------- 4. DARK MODE : pages built on variables.css / style.css / styleDash.css ---------- */
+/* Same variable names everywhere, so changing them re-colours the whole page */
+html[data-theme="dark"] {
+    --text-primary: #E5F1FC;
+    --text-secondary: #A6BED8;
+    --text-muted: #8299B2;
+    --text-white: #FFFFFF;
+
+    --background-color: #101E30;
+    --background-light: #172B42;
+    --background-white: #1B3049;
+    --card-background: rgba(27, 48, 73, 0.88);
+
+    --border-color: #304D6C;
+    --border-light: rgba(101, 169, 244, 0.18);
+
+    --success-color: #5FE0C3;
+    --success-background: #164A43;
+    --warning-color: #F0B35A;
+    --warning-background: #49391F;
+    --danger-background: #4A252D;
+
+    --page-gradient:
+        radial-gradient(circle at 5% 10%, #193B5D, transparent 30%),
+        radial-gradient(circle at 95% 60%, #164A43, transparent 28%),
+        var(--background-color);
+
+    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.2);
+    --shadow-button: 0 7px 15px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Texts that use --primary-dark: too dark on a dark background */
+html[data-theme="dark"] .site-footer h2,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .password-label a,
+html[data-theme="dark"] .signup-text a,
+html[data-theme="dark"] .nav-links a:hover,
+html[data-theme="dark"] .nav-links a.active,
+html[data-theme="dark"] .back { color: #8CC4F5; }
+
+html[data-theme="dark"] .form-message { background: #4a1f1c; color: #ffb4ab; }
+html[data-theme="dark"] .form-message.is-ok { background: #14402b; color: #7be0a8; }
+
+
+/* ---------- 5. DARK MODE : create account + forgot password (their own teal colours) ---------- */
+html[data-theme="dark"] .page-teal {
+    --background: #0e1d1b;
+    --navy: #e4f1ef;
+    --text: #a9c2be;
+    --muted: #8aa5a1;
+    --border: #2c4743;
+    --primary: #2fb89c;
+    --primary-dark: #5fd6bf;
+}
+
+html[data-theme="dark"] .page-teal .register-card,
+html[data-theme="dark"] .page-teal .forgot-card {
+    background: #162b28;
+    border-color: #27403c;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .page-teal .icon-box,
+html[data-theme="dark"] .page-teal .role-option input:checked + .role-box { background: #1d3b36; }
+
+html[data-theme="dark"] .page-teal .form-group input {
+    background: #0e1d1b;
+    border-color: #2c4743;
+    color: #e4f1ef;
+}
+
+html[data-theme="dark"] .page-teal .form-group input::placeholder { color: #6f8a86; }
+
+html[data-theme="dark"] .page-teal .register-button,
+html[data-theme="dark"] .page-teal .submit-button { background: #0b7a66; color: #ffffff; }

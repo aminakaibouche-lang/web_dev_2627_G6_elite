@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealPath - Pharmacies</title>
+    <link rel="icon" type="image/png" href="pages/logo-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../shared/site.js"></script>
+    <!-- data.js first, then the script of the page -->
+    <script src="../frontend/js/data.js" defer></script>
+    <script src="js/pharmacies.js" defer></script>
+</head>
+<body>
+
+    <main class="pharmacies-page">
+        <section class="page-intro">
+            <h1>Pharmacies</h1>
+            <p>Find a pharmacy near you</p>
+        </section>
+
+        <section class="filters" aria-label="Filters">
+            <input type="search" id="name-filter" placeholder="Search a pharmacy..." aria-label="Search a pharmacy" autocomplete="off">
+
+            <select id="city-filter" aria-label="Filter by city">
+                <option value="all">All cities</option>
+            </select>
+
+            <label class="filter-option">
+                <input type="checkbox" id="open-filter">
+                <span>Open now</span>
+            </label>
+
+            <label class="filter-option">
+                <input type="checkbox" id="duty-filter">
+                <span>On duty tonight</span>
+            </label>
+
+            <button type="button" id="apply-filters">Apply filters</button>
+        </section>
+
+        <!-- Shown when the page is opened with ?id=3 (button "View pharmacy" of the other pages) -->
+        <p id="result-note" hidden>Showing one pharmacy. <a href="index.html">Show all pharmacies</a></p>
+
+        <!-- Empty container: js/pharmacies.js builds one card per pharmacy -->
+        <section class="pharmacy-grid" id="pharmacy-list"></section>
+
+        <p id="no-results" hidden>No pharmacies match your filters right now.</p>
+    </main>
+
+</body>
+</html>
