@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -31,7 +31,7 @@
     <main>
         <h1>Find a medicine</h1>
 
-        <!-- One form: the search bar AND the filters are sent together -->
+        
         <form id="search-form" action="#" method="get">
 
             <section class="search-bar" aria-label="Search">
@@ -78,7 +78,6 @@
                     <p id="results-count" aria-live="polite">3 pharmacies have Paracetamol in Khenchela</p>
 
                     <ul class="result-list">
-                        <!-- Repeat one <li> per pharmacy. Later: generate these from js/medicines.js -->
                         <li>
                             <article class="result-card">
                                 <h3>Pharmacie El Amal</h3>
@@ -103,6 +102,108 @@
         <p>Disclaimer: this platform provides pharmacy and medicine availability information. It does not provide medical diagnosis, treatment recommendations, or professional medical advice.</p>
     </footer>
 
+    <script src="../js/medicines.js" defer></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine search | HealPath</title>
+    <link rel="icon" href="../images/favicon.png">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/medicines.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="../index.html" class="logo">HealPath</a>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="medicines.html" aria-current="page">Medicines</a></li>
+                <li><a href="pharmacies.html">Pharmacies</a></li>
+                <li><a href="night-duty.html">Night duty</a></li>
+            </ul>
+        </nav>
+        <div class="auth-links">
+            <a href="login.html">Log in</a>
+            <a href="register.html" class="btn btn-primary">Sign up</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Find a medicine</h1>
+
+        <!-- One form: the search bar AND the filters are read together by js/medicines.js -->
+        <form id="search-form" action="#" method="get">
+
+            <section class="search-bar" aria-label="Search">
+                <label for="med-search">Medicine name</label>
+                <input type="search" name="q" id="med-search" placeholder="e.g. Paracetamol">
+
+                <label for="city">City</label>
+                <select name="city" id="city">
+                    <option value="">All cities</option>
+                    <option value="Jijel">Jijel</option>
+                    <option value="Mila">Mila</option>
+                    <option value="Algiers">Algiers</option>
+                    <option value="Tizi Ouzou">Tizi Ouzou</option>
+                    <option value="Khenchela">Khenchela</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">Search</button>
+            </section>
+
+            <div class="results-layout">
+
+                <aside class="filters" aria-label="Filters">
+                    <h2>Filters</h2>
+
+                    <fieldset>
+                        <legend>Status</legend>
+                        <label><input type="checkbox" name="open" value="1"> Open now</label>
+                        <label><input type="checkbox" name="night-duty" value="1"> On night duty today</label>
+                        <label><input type="checkbox" name="available" value="1"> Available only</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Area</legend>
+                        <label><input type="checkbox" name="area" value="Centre Ville"> Centre Ville</label>
+                        <label><input type="checkbox" name="area" value="El Hamma"> El Hamma</label>
+                        <label><input type="checkbox" name="area" value="Cité 1er Novembre"> Cité 1er Novembre</label>
+                    </fieldset>
+
+                    <button type="reset" class="btn btn-secondary">Reset filters</button>
+                </aside>
+
+                <section class="results" aria-labelledby="results-title">
+                    <h2 id="results-title" class="visually-hidden">Results</h2>
+                    <p id="results-count" aria-live="polite"></p>
+
+                    <!-- Empty container: js/medicines.js builds one <li> per result -->
+                    <ul class="result-list" id="result-list"></ul>
+
+                    <p id="no-results" class="empty-message" hidden>No pharmacy matches your search. Try another medicine, city or filter.</p>
+
+                    <p class="note">Availability is entered by each pharmacy and can change during the day. Please call to confirm before you travel.</p>
+                </section>
+
+            </div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <h2>HealPath</h2>
+        <p>Disclaimer: this platform provides pharmacy and medicine availability information. It does not provide medical diagnosis, treatment recommendations, or professional medical advice.</p>
+    </footer>
+
+    <!-- data.js first, then the script of the page -->
+    <script src="../js/data.js" defer></script>
     <script src="../js/medicines.js" defer></script>
 </body>
 </html>
