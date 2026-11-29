@@ -1,0 +1,84 @@
+:root {
+
+    /* Primary brand colors */
+    --primary-color: #2589DC;
+    --primary-dark: #1766B8;
+    --primary-light: #65A9F4;
+
+    /* Secondary brand colors */
+    --secondary-color: #19B59E;
+    --secondary-dark: #07836A;
+    --secondary-light: #72E4CC;
+
+    /* Text colors */
+    --text-primary: #102F55;
+    --text-secondary: #587494;
+    --text-white: #FFFFFF;
+    --text-muted: #8299B2;
+
+    /* Background colors */
+    --background-color: #E8F3FC;
+    --background-light: #F5F9FD;
+    --background-white: #FFFFFF;
+    --card-background: rgba(255, 255, 255, 0.72);
+
+    /* Status colors */
+    --success-color: #07836A;
+    --success-background: #C9F1E9;
+
+    --warning-color: #A96812;
+    --warning-background: #FFF0D9;
+
+    --danger-color: #C03945;
+    --danger-background: #FCE4E6;
+
+    --duty-color: #1766B8;
+    --duty-background: #1766B8;
+
+    /* Borders */
+    --border-color: #C7DFF5;
+    --border-light: rgba(255, 255, 255, 0.95);
+
+    /* Gradients */
+    --main-gradient: linear-gradient(
+        110deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+
+    --page-gradient:
+        radial-gradient(
+            circle at 5% 10%,
+            var(--primary-light),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 95% 60%,
+            var(--secondary-light),
+            transparent 28%
+        ),
+        var(--background-color);
+
+    /* Typography */
+    --font-primary: Arial, Helvetica, sans-serif;
+
+    /* Border radius */
+    --radius-small: 8px;
+    --radius-medium: 15px;
+    --radius-large: 22px;
+    --radius-card: 27px;
+    --radius-pill: 30px;
+
+    /* Shadows */
+    --shadow-card:
+        0 12px 28px rgba(44, 92, 139, 0.12);
+
+    --shadow-button:
+        0 7px 15px rgba(34, 125, 174, 0.20);
+
+    --shadow-hover:
+        0 16px 32px rgba(44, 92, 139, 0.18);
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+}
