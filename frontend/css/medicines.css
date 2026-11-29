@@ -1,0 +1,232 @@
+/* =========================================================
+   medicines.css : Medicine search page (page-specific styles only)
+   Load after: variables.css, base.css, layout.css
+   ========================================================= */
+
+
+/* ---------- 1. Search bar ---------- */
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 16px;
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+}
+
+.search-bar label {
+    /* labels stay for screen readers; the placeholders show the hint */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.search-bar input[type="search"],
+.search-bar select {
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    background: var(--background-white);
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-bar input[type="search"] {
+    flex: 2 1 280px;
+}
+
+.search-bar select {
+    flex: 1 1 180px;
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(37, 137, 220, 0.18);
+}
+
+.search-bar .btn {
+    height: 52px;
+    padding: 0 36px;
+}
+
+
+/* ---------- 2. Filters + results layout ---------- */
+.results-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.filters {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+}
+
+.filters h2 {
+    font-size: 20px;
+}
+
+.filters fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 20px;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filters legend {
+    margin-bottom: 12px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.filters label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filters input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--primary-dark);
+    cursor: pointer;
+}
+
+
+/* ---------- 3. Results ---------- */
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+#results-count {
+    font-size: 17px;
+    color: var(--text-secondary);
+}
+
+.result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.result-card {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+        "name     status   .  action"
+        "location location .  action"
+        "medicine avail    .  action";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 8px;
+    padding: 24px 28px;
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.result-card h3        { grid-area: name; font-size: 22px; }
+.result-card .status   { grid-area: status; }
+.result-card .location { grid-area: location; color: var(--text-secondary); }
+.result-card .medicine-name { grid-area: medicine; font-weight: 700; }
+.result-card .availability  { grid-area: avail; }
+.result-card .btn      { grid-area: action; }
+
+.note {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+
+/* ---------- 4. Responsive ---------- */
+@media (max-width: 860px) {
+    .results-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        position: static;
+    }
+
+}
+
+@media (max-width: 560px) {
+    .result-card {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "name     status"
+            "location location"
+            "medicine avail"
+            "action   action";
+        padding: 20px;
+    }
+
+    .result-card .btn {
+        margin-top: 8px;
+    }
+
+    .search-bar .btn {
+        width: 100%;
+    }
+}
+
+
+/* ---------- Message when nothing matches ---------- */
+.empty-message {
+    padding: 24px 28px;
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    color: var(--text-secondary);
+    text-align: center;
+}

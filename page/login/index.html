@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,16 +8,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/jpg" href="icon.jpg">
+    <link rel="stylesheet" href="../../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../../shared/site.js"></script>
+    <!-- data.js first (it holds the accounts), then the script of the page -->
+    <script src="../../frontend/js/data.js" defer></script>
+    <script src="js/auth.js" defer></script>
 </head>
 <body>
-
-    <header class="navbar">
-        <a href="#" class="logo">
-            <span class="logo-icon">✚</span>
-            HealthPath<span class="dot">.</span>
-        </a>
-        <a href="#" class="help-link">Need help?</a>
-    </header>
 
     <main class="container">
 
@@ -83,9 +80,9 @@
                     <p>Sign in to continue to your account.</p>
                 </div>
 
-                <form action="#" method="post">
+                <form id="login-form" action="#" method="post">
 
-                   
+                    <p class="form-message" id="form-message" role="status" hidden></p>
 
                     <div class="form-group">
                         <label for="email">Email address</label>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -231,18 +230,14 @@
             }
         }
     </style>
+
+    <link rel="stylesheet" href="../../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../../shared/site.js"></script>
 </head>
 
-<body>
-
-    <header class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">✚</span>
-            HealthPath<span class="dot">.</span>
-        </a>
-
-        <a href="index.html" class="nav-link">Sign in</a>
-    </header>
+<body class="page-teal">
 
     <main class="container">
         <section class="forgot-card">
@@ -258,7 +253,7 @@
                 </p>
             </div>
 
-            <form action="reset.html" method="post">
+            <form action="reset.html" method="get">
 
                 <div class="form-group">
                     <label for="email">Email address</label>

@@ -1,0 +1,109 @@
+/* =========================================================
+   layout.css : shared page layout for every page
+   Header with navigation, main container, footer.
+   Needs variables.css and base.css loaded first.
+   ========================================================= */
+
+
+/* ---------- Header and footer ---------- */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(1200px, calc(100% - 32px));
+    margin: 16px auto 0;
+    padding: 12px 24px;
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.site-header nav a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.site-header nav a:hover {
+    background: var(--background-light);
+    color: var(--text-primary);
+}
+
+.site-header nav a[aria-current="page"] {
+    background: var(--background-color);
+    color: var(--primary-dark);
+}
+
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.site-footer {
+    width: min(1200px, calc(100% - 32px));
+    margin: 56px auto 24px;
+    padding: 28px 32px;
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+}
+
+.site-footer h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.site-footer p {
+    max-width: 720px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+
+/* ---------- Main container ---------- */
+main {
+    flex: 1;
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 40px 0 0;
+}
+
+main > h1 {
+    margin-bottom: 24px;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+    color: var(--text-primary);
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .site-header {
+        border-radius: var(--radius-large);
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night duty | HealPath</title>
+    <link rel="icon" href="../../pharmacy_page/pages/logo-icon.png">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/night-duty.css">
+    <link rel="stylesheet" href="../../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../../shared/site.js"></script>
+    <!-- data.js first, then the script of the page -->
+    <script src="../js/data.js" defer></script>
+    <script src="../js/night-duty.js" defer></script>
+</head>
+<body>
+
+    <main>
+        <h1>Pharmacies on night duty</h1>
+
+        <!-- One form: city, date and the day pills are read together by js/night-duty.js -->
+        <form id="duty-form" action="#" method="get">
+
+            <section class="search-bar" aria-label="Search">
+                <label for="city">City</label>
+                <select name="city" id="city">
+                    <option value="Jijel">Jijel</option>
+                    <option value="Mila">Mila</option>
+                    <option value="Algiers">Algiers</option>
+                    <option value="Tizi Ouzou">Tizi Ouzou</option>
+                    <option value="Khenchela" selected>Khenchela</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" name="date" id="date">
+
+                <button type="submit" class="btn btn-primary">Search</button>
+            </section>
+
+            <fieldset class="day-picker">
+                <legend>Or pick a day this week</legend>
+                <!-- Empty container: js/night-duty.js builds the 7 day pills -->
+                <div class="days" id="days"></div>
+            </fieldset>
+        </form>
+
+        <section class="results" aria-labelledby="results-title">
+            <h2 id="results-title" class="visually-hidden">Results</h2>
+            <p id="results-count" aria-live="polite"></p>
+
+            <!-- Empty container: js/night-duty.js builds one <li> per pharmacy on duty -->
+            <ul class="result-list" id="duty-list"></ul>
+
+            <p id="no-results" class="empty-message" hidden>No pharmacy is on duty on this date.</p>
+
+            <p class="note">Duty schedules are published by each pharmacy and can change at short notice. Please call to confirm before you travel at night.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <h2>HealPath</h2>
+        <p>Disclaimer: this platform provides pharmacy and medicine availability information. It does not provide medical diagnosis, treatment recommendations, or professional medical advice.</p>
+    </footer>
+
+</body>
+</html>

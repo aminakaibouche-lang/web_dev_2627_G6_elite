@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,19 +9,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styleDash.css">
+    <link rel="stylesheet" href="../../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../../shared/site.js"></script>
 
     <script src="js/data.js" defer></script>
     <script src="js/ui.js" defer></script>
     <script src="js/admin-dashboard.js" defer></script>
 </head>
-<body id="top">
+<body id="top" data-roles="admin">
 
-    <header class="navbar">
-        <a href="admin-dashboard.html" class="logo">
-            <span class="logo-icon">✚</span>
-            HealthPath<span class="dot">.</span>
-        </a>
-
+    <div class="navbar">
         <nav class="nav-links">
             <a class="active" href="#top">Dashboard</a>
             <a href="#users">Users</a>
@@ -34,9 +32,8 @@
         <div class="nav-user">
             <div class="avatar" id="adminAvatar"></div>
             <span id="adminName"></span>
-            <a class="logout" href="index.html">Logout</a>
         </div>
-    </header>
+    </div>
 
     <main class="page">
 
