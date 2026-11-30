@@ -10,8 +10,10 @@
 
     <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
     <script src="../shared/site.js"></script>
-    <!-- data.js first, then the script of the page -->
+    <!-- order matters: shared data -> adapter -> helpers -> page script -->
     <script src="../frontend/js/data.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/pharmacy-helpers.js" defer></script>
     <script src="js/pharmacies.js" defer></script>
 </head>
 <body>
@@ -42,11 +44,10 @@
             <button type="button" id="apply-filters">Apply filters</button>
         </section>
 
-        <!-- Shown when the page is opened with ?id=3 (button "View pharmacy" of the other pages) -->
-        <p id="result-note" hidden>Showing one pharmacy. <a href="index.html">Show all pharmacies</a></p>
-
         <!-- Empty container: js/pharmacies.js builds one card per pharmacy -->
         <section class="pharmacy-grid" id="pharmacy-list"></section>
+
+        <p id="pharmacy-count" aria-live="polite"></p>
 
         <p id="no-results" hidden>No pharmacies match your filters right now.</p>
     </main>

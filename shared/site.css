@@ -75,15 +75,11 @@ html[data-theme="dark"] {
     white-space: nowrap;
 }
 
-.hp-header .hp-logo-mark {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--hp-brand);
-    color: #ffffff;
-    font-size: 1rem;
+.hp-header .hp-logo-img {
+    display: block;
+    width: auto;
+    height: 38px;
+    max-width: none;
 }
 
 .hp-header .hp-nav {
@@ -243,7 +239,13 @@ html[data-theme="dark"] .password-label a,
 html[data-theme="dark"] .signup-text a,
 html[data-theme="dark"] .nav-links a:hover,
 html[data-theme="dark"] .nav-links a.active,
-html[data-theme="dark"] .back { color: #8CC4F5; }
+html[data-theme="dark"] .back,
+html[data-theme="dark"] .pharmacy-section h3,
+html[data-theme="dark"] .pharmacy-contact h3,
+html[data-theme="dark"] .back-link a { color: #8CC4F5; }
+
+/* pharmacies page: its select has a hard-coded white background */
+html[data-theme="dark"] .filters select { background: var(--background-white); }
 
 html[data-theme="dark"] .form-message { background: #4a1f1c; color: #ffb4ab; }
 html[data-theme="dark"] .form-message.is-ok { background: #14402b; color: #7be0a8; }
@@ -280,3 +282,8 @@ html[data-theme="dark"] .page-teal .form-group input::placeholder { color: #6f8a
 
 html[data-theme="dark"] .page-teal .register-button,
 html[data-theme="dark"] .page-teal .submit-button { background: #0b7a66; color: #ffffff; }
+
+
+/* Logo image inside a page (login card, reset card) */
+.medicine-icon img { display: block; width: 32px; height: auto; }
+.brand-logo { display: block; width: auto; height: 64px; margin: 0 auto 10px; }

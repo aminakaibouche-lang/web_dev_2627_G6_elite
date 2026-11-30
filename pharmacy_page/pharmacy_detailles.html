@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heal_Path - Pharmacy Details</title>
+    <link rel="icon" type="image/png" href="pages/logo-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../shared/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../shared/site.js"></script>
+    <!-- order matters: shared data -> adapter -> helpers -> page script -->
+    <script src="../frontend/js/data.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/pharmacy-helpers.js" defer></script>
+    <script src="js/pharmacy_detailles.js" defer></script>
+</head>
+<body>
+    <main class="pharmacy-details-page">
+
+        <section class="page-intro">
+            <h1>Pharmacy Details</h1>
+            <p>Everything you need to know about this pharmacy.</p>
+        </section>
+
+        <!-- shown only when the id in the URL is unknown -->
+        <p id="pharmacy-error" role="alert" hidden></p>
+
+        <section class="pharmacy-information">
+
+            <div class="pharmacy-header">
+                <h2 id="pharmacy-name">Loading...</h2>
+                <div class="status" id="pharmacy-status"></div>
+            </div>
+
+            <div class="pharmacy-section">
+                <h3>General Information</h3>
+
+                <div class="information-item">
+                    <span class="information-label">Address</span>
+                    <p id="pharmacy-address"></p>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-label">City</span>
+                    <p id="pharmacy-city"></p>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-label">Phone Number</span>
+                    <p id="pharmacy-phone"></p>
+                </div>
+            </div>
+
+            <div class="pharmacy-section">
+                <h3>Opening Hours</h3>
+
+                <div class="information-item">
+                    <span class="information-label">Working Hours</span>
+                    <p id="pharmacy-hours"></p>
+                </div>
+            </div>
+
+            <div class="pharmacy-section">
+                <h3>Services</h3>
+                <ul class="services-list">
+                    <li>Medicine availability information</li>
+                    <li>Pharmaceutical advice</li>
+                    <li>Information about night duty</li>
+                </ul>
+            </div>
+
+            <div class="pharmacy-contact">
+                <h3>Need More Information?</h3>
+                <p>
+                    Contact the pharmacy directly to ask about
+                    medicine availability and other information.
+                </p>
+                <a href="#" id="call-pharmacy" class="view-button">Call Pharmacy</a>
+            </div>
+
+        </section>
+
+        <div class="back-link">
+            <a href="index.html">← Back to Pharmacies</a>
+        </div>
+
+    </main>
+</body>
+</html>

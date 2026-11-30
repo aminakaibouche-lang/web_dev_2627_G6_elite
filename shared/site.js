@@ -133,7 +133,10 @@
 
         var logo = make("a", "hp-logo");
         logo.href = base + "Homepage/index.html";
-        logo.append(make("span", "hp-logo-mark", "✚"), "HealPath");
+        var image = make("img", "hp-logo-img");
+        image.src = base + "pharmacy_page/pages/logo-icon.png";
+        image.alt = "";
+        logo.append(image, "HealPath");
 
         var nav = make("nav", "hp-nav");
         nav.setAttribute("aria-label", "Main navigation");

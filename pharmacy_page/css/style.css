@@ -1,5 +1,5 @@
-
 :root {
+
     /* Primary brand colors */
     --primary-color: #2589DC;
     --primary-dark: #1766B8;
@@ -47,13 +47,17 @@
     );
 
     --page-gradient:
-        radial-gradient(circle at 5% 10%, var(--primary-light), transparent 30%),
-        radial-gradient(circle at 95% 60%, var(--secondary-light), transparent 28%),
+        radial-gradient(
+            circle at 5% 10%,
+            var(--primary-light),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 95% 60%,
+            var(--secondary-light),
+            transparent 28%
+        ),
         var(--background-color);
-
-    /* Header */
-    --header-background: rgba(255, 255, 255, 0.85);
-    --header-border: var(--border-color);
 
     /* Typography */
     --font-primary: Arial, Helvetica, sans-serif;
@@ -66,48 +70,18 @@
     --radius-pill: 30px;
 
     /* Shadows */
-    --shadow-card: 0 12px 28px rgba(44, 92, 139, 0.12);
-    --shadow-button: 0 7px 15px rgba(34, 125, 174, 0.20);
-    --shadow-hover: 0 16px 32px rgba(44, 92, 139, 0.18);
+    --shadow-card:
+        0 12px 28px rgba(44, 92, 139, 0.12);
 
+    --shadow-button:
+        0 7px 15px rgba(34, 125, 174, 0.20);
+
+    --shadow-hover:
+        0 16px 32px rgba(44, 92, 139, 0.18);
+
+    /* Transitions */
     --transition-fast: 0.2s ease;
 }
-
-/* DARK MODE */
-
-[data-theme="dark"] {
-    --text-primary: #E5F1FC;
-    --text-secondary: #A6BED8;
-    --text-muted: #8299B2;
-    --text-white: #FFFFFF;
-
-    --background-color: #101E30;
-    --background-light: #172B42;
-    --background-white: #1B3049;
-    --card-background: rgba(27, 48, 73, 0.88);
-
-    --border-color: #304D6C;
-    --border-light: rgba(101, 169, 244, 0.18);
-
-    --header-background: rgba(16, 30, 48, 0.95);
-    --header-border: #304D6C;
-
-    --success-background: #164A43;
-    --warning-background: #49391F;
-    --danger-background: #4A252D;
-
-    --duty-background: #1766B8;
-
-    --page-gradient:
-        radial-gradient(circle at 5% 10%, #193B5D, transparent 30%),
-        radial-gradient(circle at 95% 60%, #164A43, transparent 28%),
-        var(--background-color);
-
-    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.2);
-    --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.3);
-}
-
-/* GENERAL */
 
 * {
     margin: 0;
@@ -121,74 +95,6 @@ body {
     min-height: 100vh;
     background: var(--page-gradient);
 }
-
-/* HEADER */
-
-body > header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 64px;
-    padding: 0 max(18px, calc((100% - 1040px) / 2 + 18px));
-    background: var(--header-background);
-    border-bottom: 1px solid var(--header-border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(14px);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 1.25rem;
-    color: var(--text-primary);
-    white-space: nowrap;
-}
-
-.logo::before {
-    content: "✚";
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-small);
-    background: var(--main-gradient);
-    color: white;
-    font-size: 1rem;
-}
-
-nav {
-    flex: 1;
-}
-
-nav ul {
-    display: flex;
-    gap: 6px;
-    list-style: none;
-}
-
-nav a {
-    display: block;
-    text-decoration: none;
-    padding: 8px 12px;
-    border-radius: var(--radius-small);
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-secondary);
-    transition: var(--transition-fast);
-}
-
-nav a:hover,
-nav a[aria-current="page"] {
-    color: var(--primary-color);
-    background: rgba(37, 137, 220, 0.12);
-}
-
-/* PHARMACIES PAGE */
 
 .pharmacies-page {
     width: 100%;
@@ -209,7 +115,6 @@ nav a[aria-current="page"] {
     margin-bottom: 22px;
 }
 
-/* FILTERS */
 
 .filters {
     display: flex;
@@ -224,7 +129,7 @@ nav a[aria-current="page"] {
     padding: 13px 16px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-medium);
-    background: var(--background-white);
+    background: rgba(255, 255, 255, 0.85);
     color: var(--text-primary);
     font-size: 15px;
 }
@@ -244,7 +149,6 @@ nav a[aria-current="page"] {
     accent-color: var(--secondary-dark);
 }
 
-/* BUTTONS */
 
 #apply-filters,
 .view-button {
@@ -257,7 +161,10 @@ nav a[aria-current="page"] {
     cursor: pointer;
     text-decoration: none;
     box-shadow: var(--shadow-button);
-    transition: transform var(--transition-fast), filter var(--transition-fast);
+
+    transition:
+        transform var(--transition-fast),
+        filter var(--transition-fast);
 }
 
 #apply-filters {
@@ -270,7 +177,6 @@ nav a[aria-current="page"] {
     transform: translateY(-2px);
 }
 
-/* PHARMACY GRID */
 
 .pharmacy-grid {
     display: grid;
@@ -278,16 +184,23 @@ nav a[aria-current="page"] {
     gap: 20px;
 }
 
+
 .pharmacy-card {
     min-width: 0;
     padding: 25px 23px;
+
     border: 1px solid var(--border-light);
     border-radius: var(--radius-card);
+
     background: var(--card-background);
     box-shadow: var(--shadow-card);
+
     display: flex;
     flex-direction: column;
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
 }
 
 .pharmacy-card:hover {
@@ -313,7 +226,6 @@ nav a[aria-current="page"] {
     margin-bottom: 12px;
 }
 
-/* STATUS */
 
 .status {
     display: flex;
@@ -349,7 +261,6 @@ nav a[aria-current="page"] {
     margin-bottom: 12px;
 }
 
-/* VIEW BUTTON */
 
 .view-button {
     display: block;
@@ -366,9 +277,9 @@ nav a[aria-current="page"] {
     font-size: 16px;
 }
 
-/* RESPONSIVE */
 
 @media (max-width: 900px) {
+
     .pharmacies-page {
         max-width: 760px;
         margin: 25px auto;
@@ -388,22 +299,8 @@ nav a[aria-current="page"] {
     }
 }
 
+
 @media (max-width: 600px) {
-    body > header {
-        flex-wrap: wrap;
-        padding: 12px 16px;
-        gap: 10px;
-    }
-
-    nav {
-        width: 100%;
-        flex-basis: 100%;
-        overflow-x: auto;
-    }
-
-    nav ul {
-        width: max-content;
-    }
 
     .pharmacies-page {
         margin: 12px auto;
@@ -418,6 +315,8 @@ nav a[aria-current="page"] {
         font-size: 14px;
     }
 
+    /* One card per row */
+
     .pharmacy-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
@@ -431,6 +330,8 @@ nav a[aria-current="page"] {
     .pharmacy-card h2 {
         font-size: 19px;
     }
+
+    /* Stack filters vertically */
 
     .filters {
         align-items: stretch;
@@ -453,6 +354,7 @@ nav a[aria-current="page"] {
 }
 
 @media (max-width: 360px) {
+
     .pharmacies-page {
         padding: 12px;
     }
@@ -476,6 +378,7 @@ nav a[aria-current="page"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -484,8 +387,191 @@ nav a[aria-current="page"] {
     }
 }
 
+/* =====================================
+   PHARMACY DETAILS PAGE
+===================================== */
 
-/* ADDED: name search, "Closed" badge, single-pharmacy note */
+.pharmacy-details-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+/* Main information card */
+
+.pharmacy-information {
+    padding: 30px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+
+    background: var(--card-background);
+    box-shadow: var(--shadow-card);
+}
+
+/* Pharmacy header */
+
+.pharmacy-header {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pharmacy-header h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Information sections */
+
+.pharmacy-section {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pharmacy-section h3,
+.pharmacy-contact h3 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: var(--primary-dark);
+}
+
+.information-item {
+    margin-bottom: 16px;
+}
+
+.information-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.information-item p {
+    color: var(--text-primary);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* Services list */
+
+.services-list {
+    padding-left: 22px;
+    color: var(--text-secondary);
+    line-height: 2;
+}
+
+/* Contact section */
+
+.pharmacy-contact {
+    margin-top: 22px;
+    padding: 22px;
+    border-radius: var(--radius-medium);
+    background: var(--background-light);
+}
+
+.pharmacy-contact p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* Back link */
+
+.back-link {
+    margin-top: 25px;
+}
+
+.back-link a {
+    color: var(--primary-dark);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.back-link a:hover {
+    color: var(--secondary-dark);
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    .pharmacy-details-page {
+        margin: 12px auto;
+        padding: 16px;
+    }
+
+    .pharmacy-information {
+        padding: 22px 18px;
+        border-radius: var(--radius-large);
+    }
+
+    .pharmacy-header h2 {
+        font-size: 22px;
+    }
+
+    .pharmacy-section h3,
+    .pharmacy-contact h3 {
+        font-size: 18px;
+    }
+
+    .pharmacy-contact {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .pharmacy-details-page {
+        padding: 12px;
+    }
+
+    .pharmacy-information {
+        padding: 18px 15px;
+    }
+}
+
+/* =====================================
+   ADDED FOR JAVASCRIPT (Lab 6)
+   JS only adds classes; the CSS decides the look
+===================================== */
+
+.badge.closed {
+    background: var(--danger-background);
+    color: var(--danger-color);
+}
+
+.pharmacy-card.is-closed .name {
+    color: var(--text-secondary);
+}
+
+#pharmacy-count {
+    margin-top: 22px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#pharmacy-error {
+    padding: 22px;
+    border-radius: var(--radius-medium);
+    background: var(--danger-background);
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+.view-button.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* =====================================
+   ADDED FOR THE SHARED SITE
+   name search box on the pharmacies page
+===================================== */
 
 .filters input[type="search"] {
     min-width: 220px;
@@ -498,17 +584,8 @@ nav a[aria-current="page"] {
     font-size: 15px;
 }
 
-.badge.closed {
-    background: var(--danger-background);
-    color: var(--danger-color);
-}
-
-#result-note {
-    margin-bottom: 18px;
-    color: var(--text-secondary);
-}
-
-#result-note a {
-    color: var(--primary-color);
-    font-weight: bold;
+@media (max-width: 600px) {
+    .filters input[type="search"] {
+        width: 100%;
+    }
 }

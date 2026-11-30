@@ -131,7 +131,7 @@ function createCard(item) {
 
     const link = document.createElement("a");
     link.classList.add("btn", "btn-primary");
-    link.href = "../../pharmacy_page/index.html?id=" + item.pharmacy.id;
+    link.href = "../../pharmacy_page/pharmacy_detailles.html?id=" + item.pharmacy.id;
     link.textContent = "View pharmacy";
 
     card.append(name, status, location, hours, phone, link);
