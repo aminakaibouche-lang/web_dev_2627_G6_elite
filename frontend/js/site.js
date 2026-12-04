@@ -18,7 +18,7 @@
     var root = document.documentElement;
 
     // Root folder of the site = the folder that contains /shared/
-    var base = new URL("../", document.currentScript.src).href;
+    var base = new URL("../js/", document.currentScript.src).href;
 
     var LINKS = [
         { label: "Home",       path: "Homepage/index.html",          match: "/Homepage/" },

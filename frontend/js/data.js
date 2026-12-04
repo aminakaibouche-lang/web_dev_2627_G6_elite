@@ -97,5 +97,21 @@ const siteData = {
         { id: 19, pharmacyId: 3, weekday: 6, from: "21:00", to: "07:00" },
         { id: 20, pharmacyId: 4, weekday: 6, from: "20:00", to: "08:00" },
         { id: 21, pharmacyId: 5, weekday: 6, from: "20:00", to: "08:00" }
-    ]
+    ],
+    admin: { id: 1, name: "Administrator" },
+  patient: { id: 1, name: "Patient", email: "patient@example.com" },
+
+
+  activity: [
+    { id: 1, type: "New user", description: "A patient registered.", date: "10/11/2026" },
+    { id: 2, type: "New pharmacy", description: "A pharmacy requested registration.", date: "10/11/2026" },
+    { id: 3, type: "Medicine search", description: "A user searched for Paracetamol.", date: "10/11/2026" },
+  ],
+
+  searches: [
+    { id: 1, medicine: "Paracetamol", date: "10/11/2026", found: true },
+    { id: 2, medicine: "Vitamin C", date: "09/11/2026", found: true },
+  ],
+
+  searchesToday: 18,
 };
