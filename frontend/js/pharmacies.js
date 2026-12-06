@@ -6,8 +6,7 @@
    js/pharmacy-helpers.js (isOpenNow, statusBadges, createBadge)
    Steps: 1) select the elements  2) filter  3) build the cards  4) events
    ========================================================= */
-
-
+   
 /* ---------- 1. Select the elements ---------- */
 const grid = document.querySelector("#pharmacy-list");
 const noResults = document.querySelector("#no-results");

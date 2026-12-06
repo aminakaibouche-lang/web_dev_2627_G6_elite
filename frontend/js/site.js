@@ -1,10 +1,10 @@
 "use strict";
 
 /* =========================================================
-   shared/site.js : the SAME header + dark mode on EVERY page.
-   Add these two lines in the <head> of a page (adjust the ../):
-     <link rel="stylesheet" href="../shared/site.css">
-     <script src="../shared/site.js"></script>
+   js/site.js : the SAME header + dark mode on EVERY page.
+   Add these two lines in the <head> of a page (pages/ uses ../):
+     <link rel="stylesheet" href="../css/site.css">
+     <script src="../js/site.js"></script>
    Do NOT add defer: the theme must be applied before the page
    is painted, otherwise it flashes white for a moment.
 
@@ -17,15 +17,26 @@
     var SESSION_KEY = "healpath-session";
     var root = document.documentElement;
 
-    // Root folder of the site = the folder that contains /shared/
-    var base = new URL("../js/", document.currentScript.src).href;
+    // Root folder of the site = frontend/ (the folder that contains /js/)
+    var base = new URL("../", document.currentScript.src).href;
 
+    // path = from the root (frontend/). match = text found in the address of the page.
+    // The Home page has no match: see isActive() (pages/index.html is the LOGIN page).
+    var LOGIN_PATH = "pages/index.html";
     var LINKS = [
-        { label: "Home",       path: "Homepage/index.html",          match: "/Homepage/" },
-        { label: "Pharmacies", path: "pharmacy_page/index.html",     match: "/pharmacy_page/" },
-        { label: "Medicines",  path: "frontend/pages/medicines.html", match: "medicines.html" },
-        { label: "Night Duty", path: "frontend/pages/night-duty.html", match: "night-duty.html" }
+        { label: "Home",       path: "index.html",              home: true },
+        { label: "Pharmacies", path: "pages/pharmacy.html",     match: "pharmacy" },
+        { label: "Medicines",  path: "pages/medicines.html",    match: "medicines.html" },
+        { label: "Night Duty", path: "pages/night-duty.html",   match: "night-duty.html" }
     ];
+
+    function isActive(item) {
+        var here = location.pathname;
+        if (item.home) {
+            return here.slice(-1) === "/" || (/\/index\.html$/.test(here) && here.indexOf("/pages/") === -1);
+        }
+        return here.indexOf(item.match) !== -1;
+    }
 
 
     /* ---------- Storage (never crashes if the browser blocks it) ---------- */
@@ -81,7 +92,7 @@
     }
 
     function dashboardFor(role) {
-        return role === "admin" ? "page/login/dashboardadmin.html" : "page/login/dashboarduser.html";
+        return role === "admin" ? "pages/dashboardadmin.html" : "pages/dashboarduser.html";
     }
 
     function login(session) {
@@ -90,7 +101,7 @@
 
     function logout() {
         removeStorage(SESSION_KEY);
-        location.href = base + "page/login/index.html";
+        location.href = base + LOGIN_PATH;
     }
 
     // <body data-roles="admin"> : only these roles may stay on the page
@@ -99,7 +110,7 @@
         if (!allowed) return;
         var session = getSession();
         if (!session || allowed.split(/\s+/).indexOf(session.role) === -1) {
-            location.replace(base + "page/login/index.html");
+            location.replace(base + LOGIN_PATH);
         }
     }
 
@@ -132,9 +143,9 @@
         header.id = "site-header";
 
         var logo = make("a", "hp-logo");
-        logo.href = base + "Homepage/index.html";
+        logo.href = base + "index.html";
         var image = make("img", "hp-logo-img");
-        image.src = base + "pharmacy_page/pages/logo-icon.png";
+        image.src = base + "images/logo-icon.png";
         image.alt = "";
         logo.append(image, "HealPath");
 
@@ -145,7 +156,7 @@
             var li = make("li");
             var link = make("a", "", item.label);
             link.href = base + item.path;
-            if (location.pathname.indexOf(item.match) !== -1) {
+            if (isActive(item)) {
                 link.className = "is-active";
                 link.setAttribute("aria-current", "page");
             }
@@ -179,7 +190,7 @@
         } else {
             var enter = make("a", "hp-btn", "Login");
             enter.id = "auth-link";
-            enter.href = base + "page/login/index.html";
+            enter.href = base + LOGIN_PATH;
             actions.append(enter);
         }
 

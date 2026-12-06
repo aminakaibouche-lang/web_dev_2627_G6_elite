@@ -17,8 +17,8 @@ const dutyText = document.querySelector("#duty-text");
 
 /* ---------- 2. Where each kind of search goes ---------- */
 const PAGES = {
-    medicine: "../frontend/pages/medicines.html",
-    pharmacy: "../pharmacy_page/index.html"
+    medicine: "pages/medicines.html",
+    pharmacy: "pages/pharmacy.html"
 };
 
 

@@ -115,3 +115,32 @@ const siteData = {
 
   searchesToday: 18,
 };
+
+/* =========================================================
+   Fields read by the dashboards (admin-dashboard.js, user-dashboard.js).
+   They are BUILT from the lists above, so the data is written only once.
+     siteData.users     = the accounts (id, name, email, role)
+     pharmacy.location  = "area, city"      pharmacy.status = "Approved" / "Pending"
+     pharmacy.open      = true while the opening hours include the current time
+     medicine.category, medicine.description, medicine.available, medicine.saved
+   ========================================================= */
+siteData.users = siteData.accounts;
+
+siteData.pharmacies.forEach(function (pharmacy) {
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const opens = Number(pharmacy.opensAt.slice(0, 2)) * 60 + Number(pharmacy.opensAt.slice(3));
+    const closes = Number(pharmacy.closesAt.slice(0, 2)) * 60 + Number(pharmacy.closesAt.slice(3));
+    pharmacy.location = pharmacy.area + ", " + pharmacy.city;
+    pharmacy.status = pharmacy.id === 8 ? "Pending" : "Approved";   // one pending, to test "Approve"
+    pharmacy.open = minutes >= opens && minutes < closes;
+});
+
+siteData.medicines.forEach(function (medicine) {
+    medicine.category = medicine.form;
+    medicine.description = medicine.name + " " + medicine.dosage + " (" + medicine.form + ")";
+    medicine.available = siteData.availability.some(function (item) {
+        return item.medicineId === medicine.id && item.available;
+    });
+    medicine.saved = false;
+});

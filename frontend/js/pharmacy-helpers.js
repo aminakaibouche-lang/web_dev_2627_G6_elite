@@ -2,6 +2,21 @@
 // Small functions used by BOTH pages (list + details).
 // Load order in the HTML: data.js, then this file, then the page script.
 
+
+
+
+/* =========================================================
+   pharmacy_page/js/data.js : adapter, NOT a second copy of the data.
+   The real data lives in frontend/js/data.js (siteData), so every
+   page of the site shows the same pharmacies. This file only builds
+   the list `pharmacies` in the shape that pharmacy-helpers.js expects:
+     { id, name, address, city, phone, openTime, closeTime, onDutyTonight }
+   Load order in the HTML:
+     ../frontend/js/data.js  ->  js/data.js  ->  js/pharmacy-helpers.js  ->  page script
+   ========================================================= */
+
+
+
 function toMinutes(time) {                       
     const [hours, minutes] = time.split(":");
     return Number(hours) * 60 + Number(minutes);
