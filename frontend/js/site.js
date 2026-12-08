@@ -1,5 +1,3 @@
-"use strict";
-
 /* =========================================================
    js/site.js : the SAME header + dark mode on EVERY page.
    Add these two lines in the <head> of a page (pages/ uses ../):
@@ -136,7 +134,7 @@
     }
 
     function buildHeader() {
-        if (document.getElementById("site-header")) return;
+        if (!document.body || document.getElementById("site-header")) return;
 
         var session = getSession();
         var header = make("header", "hp-header");
@@ -145,7 +143,7 @@
         var logo = make("a", "hp-logo");
         logo.href = base + "index.html";
         var image = make("img", "hp-logo-img");
-        image.src = base + "images/logo-icon.png";
+        image.src = base + "assets/icon.png";
         image.alt = "";
         logo.append(image, "HealPath");
 
