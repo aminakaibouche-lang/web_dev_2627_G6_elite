@@ -4,10 +4,10 @@ Project: PharmaFind, a web application to find open pharmacies, night-duty pharm
 
 Team members
 Member	GitHub username	Role
-Member 1	@username-1	Template, home page, login (shared layout lead)
+Member 1	BENJABALLAH Mohamed	Template, home page, login (shared layout lead)
 Member 2	@username-2	Medicines page, pharmacies list
 Member 3	@username-3	Pharmacy details, night duty
-Member 4	@username-4	Registration, pharmacy dashboard, admin dashboard
+Member 4	Mahieddine Mostafa Ahmed Yacine	Registration, pharmacy dashboard, admin dashboard
 Site map
 
 Site map
@@ -15,7 +15,7 @@ Site map
 Three profiles: visitor / user (search and browse), pharmacy owner (manages medicines and duty schedule), administrator (approves pharmacies).
 
 Conventions
-Folders: frontend/ (index.html, pages/, css/, js/, images/), backend/, database/, docs/
+Folders: frontend/ (index.html, pages/, css/, js/, assets/), backend/, database/, docs/
 File names: lowercase, hyphens, English (pharmacy-details.html, pharmacy-details.css, pharmacy-details.js)
 Shared template: every page starts from frontend/pages/template.html (skeleton, header with navigation, main, footer)
 Shared CSS: base.css (reset, buttons, chips) and variables.css (colors, fonts) are written by Member 1; page styles go in css/<page-name>.css
