@@ -278,11 +278,17 @@ nav a[aria-current="page"] {
     height: 330px;
     border-radius: 27px;
     background: var(--main-gradient);
-    display: grid;
-    place-items: center;
-    font-size: 7rem;
+    overflow: hidden;
     color: var(--text-white);
     box-shadow: var(--shadow-card);
+}
+
+.hero-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 .duty-card {
     position: absolute;

@@ -8,27 +8,27 @@
 
 
 /* ---------- 1. Header colours ---------- */
+/* Built from the shared design tokens (variables.css). The fallbacks are the
+   same values, so the header looks identical even on a page that does not
+   load variables.css. In dark mode the tokens are redefined in section 4. */
 :root {
-    --hp-bg: #ffffff;
-    --hp-text: #12302d;
-    --hp-muted: #5b7471;
-    --hp-line: #d5e4e2;
-    --hp-brand: #0b7a66;
-    --hp-brand-dark: #085e4e;
-    --hp-accent: #0b7a66;
-    --hp-soft: #dff0ed;
+    --hp-bg: var(--background-white, #FFFFFF);
+    --hp-text: var(--text-primary, #102F55);
+    --hp-muted: var(--text-secondary, #587494);
+    --hp-line: var(--border-color, #C7DFF5);
+    --hp-brand: var(--primary-color, #2589DC);
+    --hp-brand-dark: var(--primary-dark, #1766B8);
+    --hp-accent: var(--primary-color, #2589DC);
+    --hp-soft: var(--background-color, #E8F3FC);
+    --hp-gradient: var(--main-gradient, linear-gradient(110deg, #2589DC, #19B59E));
 }
 
 html { color-scheme: light; }
 
 html[data-theme="dark"] {
     color-scheme: dark;
-    --hp-bg: #162b28;
-    --hp-text: #e4f1ef;
-    --hp-muted: #93aeaa;
-    --hp-line: #27403c;
-    --hp-accent: #5fd6bf;
-    --hp-soft: #1d3b36;
+    --hp-accent: #8CC4F5;
+    --hp-soft: #193B5D;
 }
 
 
@@ -52,9 +52,9 @@ html[data-theme="dark"] {
     border: 0;
     border-bottom: 1px solid var(--hp-line);
     border-radius: 0;
-    box-shadow: none;
+    box-shadow: var(--shadow-card, 0 12px 28px rgba(44, 92, 139, 0.12));
     backdrop-filter: none;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family: var(--font-primary, Arial, Helvetica, sans-serif);
     font-size: 16px;
     line-height: 1.4;
 }
@@ -69,7 +69,7 @@ html[data-theme="dark"] {
     gap: 8px;
     font-size: 1.25rem;
     font-weight: 800;
-    letter-spacing: 0;
+    letter-spacing: -0.5px;
     color: var(--hp-accent);
     text-decoration: none;
     white-space: nowrap;
@@ -102,12 +102,13 @@ html[data-theme="dark"] {
 .hp-header .hp-nav a {
     display: block;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: var(--radius-small, 8px);
     font-size: 14px;
     font-weight: 600;
     color: var(--hp-muted);
     background: transparent;
     text-decoration: none;
+    transition: var(--transition-fast, 0.2s ease);
 }
 
 .hp-header .hp-nav a:hover,
@@ -133,10 +134,10 @@ html[data-theme="dark"] {
     margin: 0;
     padding: 0 16px;
     border: 1px solid var(--hp-brand);
-    border-radius: 10px;
-    background: var(--hp-brand);
-    color: #ffffff;
-    box-shadow: none;
+    border-radius: var(--radius-medium, 15px);
+    background: var(--hp-gradient);
+    color: var(--text-white, #FFFFFF);
+    box-shadow: var(--shadow-button, 0 7px 15px rgba(34, 125, 174, 0.20));
     transform: none;
     font-family: inherit;
     font-size: 14px;
@@ -145,24 +146,28 @@ html[data-theme="dark"] {
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
+    transition: var(--transition-fast, 0.2s ease);
 }
 
 .hp-header .hp-btn:hover {
     background: var(--hp-brand-dark);
     border-color: var(--hp-brand-dark);
-    color: #ffffff;
+    color: var(--text-white, #FFFFFF);
+    box-shadow: var(--shadow-hover, 0 16px 32px rgba(44, 92, 139, 0.18));
 }
 
 .hp-header .hp-btn-outline {
     background: transparent;
     border-color: var(--hp-accent);
     color: var(--hp-accent);
+    box-shadow: none;
 }
 
 .hp-header .hp-btn-outline:hover {
     background: var(--hp-soft);
     border-color: var(--hp-accent);
     color: var(--hp-accent);
+    box-shadow: none;
 }
 
 .hp-header :focus-visible {

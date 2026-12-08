@@ -14,7 +14,7 @@ const siteData = {
     accounts: [
         { id: 1, name: "Sara Demo",     address: "Khenchela", email: "sara@example.com",     username: "sara",     password: "sara1234",  role: "patient" },
         { id: 2, name: "El Amal Admin", address: "Khenchela", email: "elamal@example.com",   username: "elamal",   password: "amal1234",  role: "pharmacy" },
-        { id: 3, name: "Site Admin",    address: "Algiers",   email: "admin@example.com",    username: "admin",    password: "admin1234", role: "admin" }
+        { id: 3, name: "Site Admin",    address: "Algiers",   email: "admin@guelfout.com",    username: "admin",    password: "admin1234", role: "admin" }
     ],
 
     /* Pharmacies. opensAt / closesAt use the 24h format "HH:MM". */
