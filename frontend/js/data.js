@@ -144,3 +144,99 @@ siteData.medicines.forEach(function (medicine) {
     });
     medicine.saved = false;
 });
+
+/* =========================================================
+   Pharmacist changes.
+   pages/dashboardpharmacy.html and the registration page save their
+   changes in localStorage (the site has no server). This block replays
+   them on EVERY page that loads data.js, so patients see them too:
+     healpath-pharmacies    pharmacies created on the registration page
+     healpath-pharmacy-data { open: {pharmacyId: true/false}, stock: [...] }
+   ========================================================= */
+const PHARMACY_STORE_KEY = "healpath-pharmacy-data";
+const PHARMACY_CREATED_KEY = "healpath-pharmacies";
+
+function readPharmacyStore() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(PHARMACY_STORE_KEY)) || {};
+        return { open: saved.open || {}, stock: saved.stock || [] };
+    } catch (error) {
+        return { open: {}, stock: [] };
+    }
+}
+
+function writePharmacyStore(store) {
+    try {
+        localStorage.setItem(PHARMACY_STORE_KEY, JSON.stringify(store));
+    } catch (error) { /* storage blocked: the change only lasts until the page is closed */ }
+}
+
+// entry = { pharmacyId, name, dosage, form, available, removed }
+// Adds / updates / removes ONE medicine of ONE pharmacy in siteData.
+function applyStockEntry(entry) {
+    const sameText = function (a, b) { return a.toLowerCase() === b.toLowerCase(); };
+    let medicine = siteData.medicines.find(function (m) {
+        return sameText(m.name, entry.name) && sameText(m.dosage, entry.dosage);
+    });
+
+    if (!medicine && !entry.removed) {
+        medicine = {
+            id: siteData.medicines.reduce(function (max, m) { return Math.max(max, m.id); }, 0) + 1,
+            name: entry.name,
+            dosage: entry.dosage,
+            form: entry.form,
+            category: entry.form,
+            description: entry.name + " " + entry.dosage + " (" + entry.form + ")",
+            available: false,
+            saved: false
+        };
+        siteData.medicines.push(medicine);
+    }
+    if (!medicine) return;
+
+    const index = siteData.availability.findIndex(function (a) {
+        return a.pharmacyId === entry.pharmacyId && a.medicineId === medicine.id;
+    });
+
+    if (entry.removed) {
+        if (index !== -1) siteData.availability.splice(index, 1);
+    } else if (index === -1) {
+        siteData.availability.push({
+            id: siteData.availability.reduce(function (max, a) { return Math.max(max, a.id); }, 0) + 1,
+            pharmacyId: entry.pharmacyId,
+            medicineId: medicine.id,
+            available: entry.available
+        });
+    } else {
+        siteData.availability[index].available = entry.available;
+    }
+
+    medicine.available = siteData.availability.some(function (a) {
+        return a.medicineId === medicine.id && a.available;
+    });
+}
+
+(function () {
+    // 1) pharmacies created on the registration page (waiting for the admin)
+    let created = [];
+    try { created = JSON.parse(localStorage.getItem(PHARMACY_CREATED_KEY)) || []; } catch (error) { /* ignore */ }
+
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const minutesOf = function (time) { return Number(time.slice(0, 2)) * 60 + Number(time.slice(3)); };
+
+    created.forEach(function (pharmacy) {
+        if (siteData.pharmacies.some(function (p) { return p.id === pharmacy.id; })) return;
+        pharmacy.location = pharmacy.area + ", " + pharmacy.city;
+        pharmacy.status = pharmacy.status || "Pending";
+        pharmacy.open = minutes >= minutesOf(pharmacy.opensAt) && minutes < minutesOf(pharmacy.closesAt);
+        siteData.pharmacies.push(pharmacy);
+    });
+
+    // 2) what the pharmacists changed in their dashboard
+    const store = readPharmacyStore();
+    store.stock.forEach(applyStockEntry);
+    siteData.pharmacies.forEach(function (pharmacy) {
+        if (store.open[pharmacy.id] !== undefined) pharmacy.open = store.open[pharmacy.id];
+    });
+})();

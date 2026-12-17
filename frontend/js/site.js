@@ -90,7 +90,9 @@
     }
 
     function dashboardFor(role) {
-        return role === "admin" ? "pages/dashboardadmin.html" : "pages/dashboarduser.html";
+        if (role === "admin") return "pages/dashboardadmin.html";
+        if (role === "pharmacy") return "pages/dashboardpharmacy.html";
+        return "pages/dashboarduser.html";
     }
 
     function login(session) {

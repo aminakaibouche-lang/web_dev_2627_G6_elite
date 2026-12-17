@@ -1,0 +1,167 @@
+/* =========================================================
+   dashboardpharmacy.css : extra styles of pages/dashboardpharmacy.html
+   Everything else (navbar, cards, tables, badges, buttons) comes from
+   styleDash.css, so this page looks like the other dashboards.
+   Only colour variables are used: dark mode works without more rules.
+   ========================================================= */
+
+/* PHARMACY STATUS (open / closed switch) */
+
+.status-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.status-text h3 {
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+.status-text p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 18px 0 6px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    background: var(--danger-background);
+    color: var(--danger-color);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.switch-knob {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--danger-color);
+    transition: var(--transition-fast);
+}
+
+.switch.is-on {
+    flex-direction: row-reverse;
+    padding: 0 6px 0 18px;
+    background: var(--success-background);
+    color: var(--success-color);
+}
+
+.switch.is-on .switch-knob {
+    background: var(--success-color);
+}
+
+.switch:hover {
+    box-shadow: var(--shadow-card);
+}
+
+.switch:focus-visible {
+    outline: 3px solid rgba(37, 137, 220, 0.25);
+    outline-offset: 2px;
+}
+
+/* ADD MEDICINE FORM */
+
+.add-form {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.add-form .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.add-form select {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--navy);
+    background: var(--background-white);
+    transition: 0.2s;
+}
+
+.add-form select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 137, 220, 0.12);
+}
+
+.add-form .btn {
+    height: 49px;
+}
+
+.check-option {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* styleDash.css makes every input 100% wide: a checkbox must stay small */
+.check-option input {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    accent-color: var(--primary-color);
+}
+
+#formMessage,
+#pageMessage {
+    margin: 18px 0 0;
+}
+
+#pageMessage {
+    margin: 0 0 25px;
+}
+
+.table-wrap td .btn + .btn {
+    margin-left: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .add-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .add-form .btn {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .add-form {
+        grid-template-columns: 1fr;
+    }
+
+    .status-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

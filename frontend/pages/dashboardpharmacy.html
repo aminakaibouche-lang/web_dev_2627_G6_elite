@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthPath | Pharmacist Dashboard</title>
+    <link rel="icon" href="../assets/Icon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/styleDash.css">
+    <link rel="stylesheet" href="../css/dashboardpharmacy.css">
+    <link rel="stylesheet" href="../css/site.css">
+
+    <!-- shared header + dark mode (no defer: the theme must be set before the page is painted) -->
+    <script src="../js/site.js"></script>
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/dashboardpharmacy.js" defer></script>
+</head>
+<body id="top" data-roles="pharmacy">
+
+    <div class="navbar">
+        <nav class="nav-links">
+            <a class="active" href="#top">Dashboard</a>
+            <a href="#status">Pharmacy status</a>
+            <a href="#medicines">My medicines</a>
+            <a href="#info">Pharmacy info</a>
+        </nav>
+
+        <div class="nav-user">
+            <div class="avatar" id="userAvatar"></div>
+            <span id="userName"></span>
+        </div>
+    </div>
+
+    <main class="page">
+
+        <div class="page-head">
+            <h1>Pharmacist dashboard</h1>
+            <p>Manage your pharmacy and the medicines patients can find.</p>
+        </div>
+
+        <section class="welcome">
+            <h2 id="welcomeTitle">Welcome back!</h2>
+            <p>Tell patients if you are open and keep your medicine list up to date.</p>
+        </section>
+
+        <p class="form-message" id="pageMessage" role="status" hidden></p>
+
+        <section class="stats" id="stats"></section>
+
+        <section id="status" class="content-section">
+            <h2>Pharmacy status</h2>
+            <div class="status-panel" id="statusPanel"></div>
+        </section>
+
+        <section id="medicines" class="content-section">
+            <h2>Add a medicine</h2>
+
+            <form class="add-form" id="addForm" autocomplete="off">
+                <div class="field">
+                    <label for="medName">Medicine name</label>
+                    <input type="text" id="medName" name="name" placeholder="e.g. Paracetamol" required>
+                </div>
+
+                <div class="field">
+                    <label for="medDosage">Dosage</label>
+                    <input type="text" id="medDosage" name="dosage" placeholder="e.g. 500 mg" required>
+                </div>
+
+                <div class="field">
+                    <label for="medForm">Form</label>
+                    <select id="medForm" name="form">
+                        <option>Tablet</option>
+                        <option>Capsule</option>
+                        <option>Syrup</option>
+                        <option>Injection</option>
+                        <option>Cream</option>
+                        <option>Drops</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">+ Add medicine</button>
+
+                <label class="check-option">
+                    <input type="checkbox" name="available" checked>
+                    <span>In stock right now</span>
+                </label>
+            </form>
+
+            <p class="form-message" id="formMessage" role="status" hidden></p>
+        </section>
+
+        <section class="content-section">
+            <h2>My medicines</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Medicine</th><th>Dosage and form</th><th>Availability</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="medicinesBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="info" class="content-section">
+            <h2>Pharmacy info</h2>
+            <div class="item-card profile-card" id="infoCard"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 HealthPath. Making healthcare more accessible.
+    </footer>
+
+</body>
+</html>

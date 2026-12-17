@@ -76,6 +76,20 @@ if (loginForm) {
 const registerForm = document.querySelector("#register-form");
 
 if (registerForm) {
+    // The pharmacy fields only exist for the "Pharmacist" role
+    const pharmacyFields = registerForm.querySelector("#pharmacy-fields");
+
+    function updateRoleFields() {
+        const isPharmacist = registerForm.elements.role.value === "pharmacist";
+        pharmacyFields.hidden = !isPharmacist;
+        pharmacyFields.disabled = !isPharmacist;   // a disabled fieldset is skipped by the validation
+    }
+
+    registerForm.querySelectorAll('[name="role"]').forEach(function (radio) {
+        radio.addEventListener("change", updateRoleFields);
+    });
+    updateRoleFields();
+
     registerForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -91,19 +105,39 @@ if (registerForm) {
             return;
         }
 
+        const isPharmacist = fields.role.value === "pharmacist";
         const accounts = storedAccounts();
         accounts.push({
             id: Date.now(),
             name: fields.fullname.value.trim(),
-            address: "",
+            address: isPharmacist ? fields.pharmacy_address.value.trim() : "",
             email: email,
             phone: fields.phone.value.trim(),
             username: email,
             password: fields.password.value,
             // the form says "pharmacist", the accounts of data.js say "pharmacy"
-            role: fields.role.value === "pharmacist" ? "pharmacy" : "patient"
+            role: isPharmacist ? "pharmacy" : "patient"
         });
         localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+
+        // A pharmacist also creates a pharmacy: data.js shows it on every page
+        // (the admin approves it from the admin dashboard)
+        if (isPharmacist) {
+            const created = JSON.parse(localStorage.getItem(PHARMACY_CREATED_KEY) || "[]");
+            created.push({
+                id: Date.now(),
+                name: fields.pharmacy_name.value.trim(),
+                license: fields.license.value.trim(),
+                city: fields.pharmacy_city.value.trim(),
+                area: fields.pharmacy_address.value.trim(),
+                phone: fields.pharmacy_phone.value.trim(),
+                opensAt: fields.opens_at.value,
+                closesAt: fields.closes_at.value,
+                ownerEmail: email,
+                status: "Pending"
+            });
+            localStorage.setItem(PHARMACY_CREATED_KEY, JSON.stringify(created));
+        }
 
         location.href = "index.html?registered=1";
     });

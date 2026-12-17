@@ -220,3 +220,41 @@ footer {
         gap: 8px;
     }
 }
+
+/* PHARMACY FIELDS (shown for the Pharmacist role) */
+
+.pharmacy-fields {
+    border: none;
+    margin-bottom: 4px;
+}
+
+.pharmacy-fields[hidden] {
+    display: none;
+}
+
+.pharmacy-fields legend {
+    width: 100%;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 6px 0 14px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pharmacy-fields .form-group:first-of-type {
+    margin-top: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
